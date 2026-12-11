@@ -37,3 +37,73 @@ html {
   content: '-- ';
   color: theme('colors.silver');
 }
+
+/* Quilt: flat pieced blocks, ruled seams, one Signal stitch. No shadows. */
+.quilt-block {
+  position: relative;
+  display: block;
+  background-color: theme('colors.paper');
+  border: 1px solid rgb(27 36 48 / 0.1); /* Ink at 10% */
+  box-shadow: none;
+}
+.quilt-block[data-family='engineering'] {
+  background-color: #ffffff;
+}
+.quilt-block[data-family='small-business'] {
+  background-color: theme('colors.paper');
+}
+
+/* Corner brackets: hidden until hover or keyboard focus. */
+.quilt-block::before,
+.quilt-block::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0 solid theme('colors.signal.DEFAULT');
+  transition: opacity 120ms linear;
+}
+.quilt-block::before {
+  top: 6px;
+  left: 6px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.quilt-block::after {
+  right: 6px;
+  bottom: 6px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+.quilt-block:hover::before,
+.quilt-block:hover::after,
+.quilt-block:focus-visible::before,
+.quilt-block:focus-visible::after {
+  opacity: 1;
+}
+
+/* Stitch: dashed Signal line that draws itself once. */
+.stitch-path {
+  stroke-dashoffset: 0;
+  animation: stitch-draw 1.2s ease-out both;
+}
+@keyframes stitch-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quilt-block::before,
+  .quilt-block::after {
+    transition: none;
+  }
+  .stitch-path {
+    animation: none;
+  }
+}
