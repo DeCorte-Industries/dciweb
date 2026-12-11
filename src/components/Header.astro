@@ -23,7 +23,7 @@ const currentPath = Astro.url.pathname;
       <img src="/logo-icon.png" alt="" class="h-8 w-auto" />
       <span class="font-display text-lg font-semibold tracking-tight text-ink">{companyName}</span>
     </a>
-    <nav class="hidden items-center gap-6 sm:flex">
+    <nav class="hidden items-center gap-4 sm:flex">
       {navItems.map((item) => {
         const isActive = currentPath === item.href;
         return (
@@ -31,7 +31,7 @@ const currentPath = Astro.url.pathname;
             href={item.href}
             aria-current={isActive ? 'page' : undefined}
             class:list={[
-              'bracket-focus px-2 py-1 font-mono text-xs font-medium uppercase tracking-widest text-smoke transition hover:text-ink [--bracket-inset:0px]',
+              'bracket-focus px-3 py-1 font-mono text-xs font-medium uppercase tracking-widest text-smoke transition hover:text-ink [--bracket-inset:0px]',
               { 'text-ink': isActive },
             ]}
           >

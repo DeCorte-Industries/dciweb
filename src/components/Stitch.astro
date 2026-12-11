@@ -8,7 +8,8 @@ const vertical = orientation === 'vertical';
 ---
 
 <svg
-  class="text-signal"
+  class="stitch-draw text-signal"
+  data-orientation={orientation}
   aria-hidden="true"
   focusable="false"
   viewBox={vertical ? '0 0 4 100' : '0 0 100 4'}
@@ -16,7 +17,6 @@ const vertical = orientation === 'vertical';
   style={vertical ? 'width:4px;height:100%' : 'width:100%;height:4px'}
 >
   <path
-    class="stitch-path"
     d={vertical ? 'M2 0 V100' : 'M0 2 H100'}
     fill="none"
     stroke="currentColor"

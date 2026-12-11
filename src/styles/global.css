@@ -42,10 +42,11 @@ html {
   box-shadow: none;
 }
 .quilt-block[data-family='engineering'] {
-  background-color: #ffffff;
+  background-color: theme('colors.signal.light');
 }
 .quilt-block[data-family='small-business'] {
   background-color: theme('colors.paper');
+  border-color: rgb(27 36 48 / 0.2); /* Ink at 20% */
 }
 
 /* Corner brackets: hidden until hover or keyboard focus. Shared by quilt
@@ -83,17 +84,28 @@ html {
   opacity: 1;
 }
 
-/* Stitch: dashed Signal line that draws itself once. */
-.stitch-path {
-  stroke-dashoffset: 0;
-  animation: stitch-draw 1.2s ease-out both;
+/* Stitch: dashed Signal line that draws itself once. The dashes stay put;
+   a clip-path reveal uncovers them progressively along the line. */
+.stitch-draw {
+  animation: stitch-reveal-h 1.2s ease-out both;
 }
-@keyframes stitch-draw {
+.stitch-draw[data-orientation='vertical'] {
+  animation-name: stitch-reveal-v;
+}
+@keyframes stitch-reveal-h {
   from {
-    stroke-dashoffset: 100;
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    stroke-dashoffset: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes stitch-reveal-v {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -102,7 +114,8 @@ html {
   .bracket-focus::after {
     transition: none;
   }
-  .stitch-path {
+  .stitch-draw {
     animation: none;
+    clip-path: none;
   }
 }

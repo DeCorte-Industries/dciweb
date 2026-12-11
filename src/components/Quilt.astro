@@ -16,6 +16,7 @@ const engineering = blocks.filter((block) => block.family === 'engineering');
 const smallBusiness = blocks.filter((block) => block.family === 'small-business');
 // Order is fixed: engineering, then small business, so mobile reads the same way.
 const ordered = [...engineering, ...smallBusiness];
+// INVENTED COPY: review (block label "contact / start here")
 ---
 
 <div class:list={['quilt relative', showStitch && 'pl-6 md:pl-0']} role="group" aria-label={label}>
@@ -47,7 +48,6 @@ const ordered = [...engineering, ...smallBusiness];
         </>
       )
     }
-    <!-- INVENTED COPY: review (block label "contact / start here") -->
     {
       showContact && (
     <a

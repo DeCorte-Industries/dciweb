@@ -52,7 +52,7 @@ const smallBusinessBlocks = withAnchors('small-business');
 
   <!-- INVENTED COPY: review (family labels "for engineering teams" / "for small businesses" reused from About) -->
   <section class="mt-10" aria-labelledby="family-engineering">
-    <p id="family-engineering" class="font-mono text-xs uppercase tracking-widest text-smoke">for engineering teams</p>
+    <h2 id="family-engineering" class="font-mono text-xs font-normal uppercase tracking-widest text-smoke">for engineering teams</h2>
     <div class="mt-3">
       <Quilt blocks={engineeringBlocks} showStitch={false} showContact={false} label="Engineering services" />
     </div>
@@ -61,13 +61,13 @@ const smallBusinessBlocks = withAnchors('small-business');
       {displayServices.map((service) => (
         <div id={service.id} class="quilt-block scroll-mt-24 bg-white">
           <div class="flex items-center gap-3 border-b border-ink/10 px-6 py-3 sm:px-8">
-            <span class="h-2 w-2 bg-signal" aria-hidden="true"></span>
+            <span class="h-2 w-2 bg-ink" aria-hidden="true"></span>
             <span class="font-mono text-xs uppercase tracking-widest text-smoke">service · {service.id || 'general'}</span>
           </div>
 
           <div class="p-6 sm:p-8">
             <div class="flex items-start gap-4">
-              <div class="hidden h-11 w-11 shrink-0 items-center justify-center border border-ink/15 text-signal sm:flex">
+              <div class="hidden h-11 w-11 shrink-0 items-center justify-center border border-ink/15 text-ink sm:flex">
                 <ServiceIcon name={service.icon} />
               </div>
               <div>
@@ -80,7 +80,7 @@ const smallBusinessBlocks = withAnchors('small-business');
               <ul class="mt-5 divide-y divide-ink/10 sm:ml-16">
                 {service.detail.bullets.map((bullet: string) => (
                   <li class="flex items-start gap-3 py-2.5 text-sm text-smoke">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-signal" aria-hidden="true"></span>
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-smoke" aria-hidden="true"></span>
                     {bullet}
                   </li>
                 ))}
@@ -100,7 +100,7 @@ const smallBusinessBlocks = withAnchors('small-business');
   </section>
 
   <section class="mt-12" aria-labelledby="family-small-business">
-    <p id="family-small-business" class="font-mono text-xs uppercase tracking-widest text-smoke">for small businesses</p>
+    <h2 id="family-small-business" class="font-mono text-xs font-normal uppercase tracking-widest text-smoke">for small businesses</h2>
     <div class="mt-3">
       <Quilt blocks={smallBusinessBlocks} showStitch={false} showContact={false} label="Small business services" />
     </div>
