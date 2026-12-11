@@ -15,10 +15,9 @@ export default {
           DEFAULT: '#3457A0',
           dark: '#1F3567',
         },
-        // Medallion-architecture tiers (bronze/silver/gold): a real data
-        // engineering concept — raw, cleaned, and business-ready data —
-        // used both literally (hero diagram) and as the four service
-        // accent colors, never as arbitrary decoration.
+        // Medallion-architecture tiers (bronze/silver/gold): data-tier
+        // colours (raw, cleaned, business-ready) for data content only.
+        // Not used for the quilt or shared chrome.
         bronze: '#A9713F',
         silver: '#8C96A6',
         gold: '#B8901F',

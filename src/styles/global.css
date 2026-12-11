@@ -26,16 +26,12 @@ html {
   border-radius: 2px;
 }
 
-/* Eyebrow: a mono, SQL-comment-styled label used above headings. */
+/* Eyebrow: a mono label used above headings. */
 .eyebrow {
   font-family: theme('fontFamily.mono');
   font-size: 0.8125rem;
   letter-spacing: 0.02em;
   color: theme('colors.smoke');
-}
-.eyebrow::before {
-  content: '-- ';
-  color: theme('colors.silver');
 }
 
 /* Quilt: flat pieced blocks, ruled seams, one Signal stitch. No shadows. */
@@ -52,9 +48,13 @@ html {
   background-color: theme('colors.paper');
 }
 
-/* Corner brackets: hidden until hover or keyboard focus. */
-.quilt-block::before,
-.quilt-block::after {
+/* Corner brackets: hidden until hover or keyboard focus. Shared by quilt
+   blocks and nav links; --bracket-inset moves them in or out. */
+.bracket-focus {
+  position: relative;
+}
+.bracket-focus::before,
+.bracket-focus::after {
   content: '';
   position: absolute;
   width: 10px;
@@ -64,22 +64,22 @@ html {
   border: 0 solid theme('colors.signal.DEFAULT');
   transition: opacity 120ms linear;
 }
-.quilt-block::before {
-  top: 6px;
-  left: 6px;
+.bracket-focus::before {
+  top: var(--bracket-inset, 6px);
+  left: var(--bracket-inset, 6px);
   border-top-width: 2px;
   border-left-width: 2px;
 }
-.quilt-block::after {
-  right: 6px;
-  bottom: 6px;
+.bracket-focus::after {
+  right: var(--bracket-inset, 6px);
+  bottom: var(--bracket-inset, 6px);
   border-right-width: 2px;
   border-bottom-width: 2px;
 }
-.quilt-block:hover::before,
-.quilt-block:hover::after,
-.quilt-block:focus-visible::before,
-.quilt-block:focus-visible::after {
+.bracket-focus:hover::before,
+.bracket-focus:hover::after,
+.bracket-focus:focus-visible::before,
+.bracket-focus:focus-visible::after {
   opacity: 1;
 }
 
@@ -98,8 +98,8 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .quilt-block::before,
-  .quilt-block::after {
+  .bracket-focus::before,
+  .bracket-focus::after {
     transition: none;
   }
   .stitch-path {

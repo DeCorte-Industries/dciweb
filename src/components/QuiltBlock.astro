@@ -12,7 +12,7 @@ const { block, size = 'sm' } = Astro.props;
 <a
   href={block.href}
   data-family={block.family}
-  class:list={['quilt-block flex flex-col justify-between gap-8 p-5', size === 'lg' && 'sm:col-span-2']}
+  class:list={['quilt-block bracket-focus flex flex-col justify-between gap-8 p-5', size === 'lg' && 'sm:col-span-2']}
 >
   <span class="font-mono text-xs uppercase tracking-widest text-smoke">{block.label}</span>
   <span class="font-display text-lg font-semibold leading-snug text-ink">{block.title}</span>
