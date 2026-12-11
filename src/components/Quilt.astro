@@ -15,7 +15,7 @@ const smallBusiness = blocks.filter((block) => block.family === 'small-business'
 const ordered = [...engineering, ...smallBusiness];
 ---
 
-<div class:list={['quilt relative', showStitch && 'pl-6 md:pl-0']} aria-label="Services">
+<div class:list={['quilt relative', showStitch && 'pl-6 md:pl-0']} role="group" aria-label="Services">
   {
     showStitch && (
       <div class="absolute bottom-0 left-0 top-0 md:hidden">
@@ -23,13 +23,25 @@ const ordered = [...engineering, ...smallBusiness];
       </div>
     )
   }
-  <div class="grid grid-cols-1 gap-3 md:grid-cols-4 [&>.quilt-block:not(.quilt-block-contact)]:min-h-36">
+  <div class="relative grid grid-cols-1 gap-3 md:grid-cols-4 [&>.quilt-block:not(.quilt-block-contact)]:min-h-36">
     {ordered.map((block) => <QuiltBlock block={block} />)}
     {
       showStitch && (
-        <div class="hidden items-center md:col-span-4 md:flex" aria-hidden="true">
-          <Stitch />
-        </div>
+        <>
+          {/* Desktop thread: runs along the seam between the two families, then drops down the gap beside the last column into Contact. */}
+          <div
+            class="pointer-events-none absolute -top-2 left-0 right-0 hidden md:block md:[grid-column:1/-1] md:[grid-row:2/3]"
+            aria-hidden="true"
+          >
+            <Stitch />
+          </div>
+          <div
+            class="pointer-events-none absolute -bottom-3 -left-2 -top-2 hidden md:block md:[grid-column:4/5] md:[grid-row:2/3]"
+            aria-hidden="true"
+          >
+            <Stitch orientation="vertical" />
+          </div>
+        </>
       )
     }
     <!-- INVENTED COPY: review (block label "contact / start here") -->
@@ -45,12 +57,12 @@ const ordered = [...engineering, ...smallBusiness];
 
 <style>
   .quilt-block-contact {
-    background-color: #3457a0; /* Signal */
-    border-color: #3457a0;
+    background-color: theme('colors.signal.DEFAULT');
+    border-color: theme('colors.signal.DEFAULT');
     color: #ffffff;
   }
   .quilt-block-contact:hover {
-    background-color: #1f3567; /* Signal dark */
+    background-color: theme('colors.signal.dark');
   }
   .quilt-block-contact::before,
   .quilt-block-contact::after {
