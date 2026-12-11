@@ -38,7 +38,7 @@ const siteLinks = [
       </div>
 
       <nav aria-label="Footer">
-        <p class="font-mono text-xs uppercase tracking-widest text-paper/40">Site</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-paper/70">Site</p>
         <ul class="mt-3 space-y-2 text-sm">
           {siteLinks.map((link) => (
             <li><a href={link.href} class="hover:text-paper">{link.label}</a></li>
@@ -47,7 +47,7 @@ const siteLinks = [
       </nav>
 
       <div>
-        <p class="font-mono text-xs uppercase tracking-widest text-paper/40">Elsewhere</p>
+        <p class="font-mono text-xs uppercase tracking-widest text-paper/70">Elsewhere</p>
         <ul class="mt-3 space-y-2 text-sm">
           {socialLinks.map((link) => (
             <li><a href={link.url} rel="me noopener" target="_blank" class="hover:text-paper">{link.label}</a></li>
@@ -56,10 +56,10 @@ const siteLinks = [
       </div>
     </div>
 
-    <div class="mt-10 flex flex-col gap-2 border-t border-paper/10 pt-6 font-mono text-xs text-paper/40 sm:flex-row sm:justify-between">
+    <div class="mt-10 flex flex-col gap-2 border-t border-paper/10 pt-6 font-mono text-xs text-paper/70 sm:flex-row sm:justify-between">
       <p>&copy; {year} {companyName}. All rights reserved.</p>
       <p>-- this site is built the same way we build yours</p>
     </div>
-    <p class="mt-3 max-w-3xl font-mono text-xs leading-relaxed text-paper/35">{bookkeepingDisclaimer}</p>
+    <p class="mt-3 max-w-3xl font-mono text-xs leading-relaxed text-paper/70">{bookkeepingDisclaimer}</p>
   </div>
 </footer>

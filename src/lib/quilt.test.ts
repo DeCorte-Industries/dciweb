@@ -16,6 +16,20 @@ describe('quiltBlocks', () => {
     }
   });
 
+  it('labels are the bare family name, no ordinals', () => {
+    for (const b of quiltBlocks) {
+      expect(b.label).toBe(b.family === 'engineering' ? 'engineering' : 'small business');
+      expect(b.label).not.toMatch(/\d|\//);
+    }
+  });
+
+  it('has one two-column block per family and one Ink accent block', () => {
+    for (const family of ['engineering', 'small-business']) {
+      expect(quiltBlocks.filter((b) => b.family === family && b.size === 'lg').length).toBe(1);
+    }
+    expect(quiltBlocks.filter((b) => b.tone === 'ink').length).toBe(1);
+  });
+
   it('contains no pricing or baggage language', () => {
     for (const b of quiltBlocks) {
       expect(b.title).not.toMatch(/\$|price|baggage/i);

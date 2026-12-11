@@ -44,6 +44,14 @@ html {
 .quilt-block[data-family='engineering'] {
   background-color: theme('colors.signal.light');
 }
+.quilt-block[data-tone='ink'] {
+  background-color: theme('colors.ink');
+  border-color: theme('colors.ink');
+}
+.quilt-block[data-tone='ink']::before,
+.quilt-block[data-tone='ink']::after {
+  border-color: #ffffff;
+}
 .quilt-block[data-family='small-business'] {
   background-color: theme('colors.paper');
   border-color: rgb(27 36 48 / 0.2); /* Ink at 20% */
