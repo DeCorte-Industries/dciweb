@@ -1,0 +1,59 @@
+---
+import QuiltBlock from './QuiltBlock.astro';
+import Stitch from './Stitch.astro';
+import { quiltBlocks, type QuiltBlockData } from '../lib/quilt';
+
+interface Props {
+  blocks?: QuiltBlockData[];
+  showStitch?: boolean;
+}
+
+const { blocks = quiltBlocks, showStitch = true } = Astro.props;
+const engineering = blocks.filter((block) => block.family === 'engineering');
+const smallBusiness = blocks.filter((block) => block.family === 'small-business');
+// Order is fixed: engineering, then small business, so mobile reads the same way.
+const ordered = [...engineering, ...smallBusiness];
+---
+
+<div class:list={['quilt relative', showStitch && 'pl-6 md:pl-0']} aria-label="Services">
+  {
+    showStitch && (
+      <div class="absolute bottom-0 left-0 top-0 md:hidden">
+        <Stitch orientation="vertical" />
+      </div>
+    )
+  }
+  <div class="grid grid-cols-1 gap-3 md:grid-cols-4 [&>.quilt-block:not(.quilt-block-contact)]:min-h-36">
+    {ordered.map((block) => <QuiltBlock block={block} />)}
+    {
+      showStitch && (
+        <div class="hidden items-center md:col-span-4 md:flex" aria-hidden="true">
+          <Stitch />
+        </div>
+      )
+    }
+    <!-- INVENTED COPY: review (block label "contact / start here") -->
+    <a
+      href="/contact"
+      class="quilt-block quilt-block-contact flex flex-col justify-between gap-8 p-6 md:col-span-4 md:flex-row md:items-end"
+    >
+      <span class="font-mono text-xs uppercase tracking-widest">contact / start here</span>
+      <span class="font-display text-2xl font-semibold leading-snug">Book a free 15-minute intro call</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .quilt-block-contact {
+    background-color: #3457a0; /* Signal */
+    border-color: #3457a0;
+    color: #ffffff;
+  }
+  .quilt-block-contact:hover {
+    background-color: #1f3567; /* Signal dark */
+  }
+  .quilt-block-contact::before,
+  .quilt-block-contact::after {
+    border-color: #ffffff;
+  }
+</style>
