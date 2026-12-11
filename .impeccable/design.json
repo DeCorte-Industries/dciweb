@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-11T15:13:13.333566Z",
+  "title": "Design System: DeCorte Industries",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1B2430",
+        "tonalRamp": [
+          "#0B1016",
+          "#1B2430",
+          "#2E3A4A",
+          "#475467",
+          "#5B6472",
+          "#8A93A1",
+          "#BCC2CB",
+          "#E4E7EB"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#F5F6F3",
+        "tonalRamp": [
+          "#8F918C",
+          "#B5B7B2",
+          "#D3D5D0",
+          "#E6E8E3",
+          "#EEEFEA",
+          "#F5F6F3",
+          "#F9FAF8",
+          "#FCFCFB"
+        ]
+      },
+      "smoke": {
+        "role": "neutral",
+        "displayName": "Smoke",
+        "canonical": "#5B6472",
+        "tonalRamp": [
+          "#262B33",
+          "#3A414C",
+          "#4A5260",
+          "#5B6472",
+          "#7A8290",
+          "#9AA1AC",
+          "#BFC4CC",
+          "#E2E5E9"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Blue",
+        "canonical": "#3457A0",
+        "tonalRamp": [
+          "#14213F",
+          "#1F3567",
+          "#294683",
+          "#3457A0",
+          "#5875B5",
+          "#8099CB",
+          "#B3C1E0",
+          "#EDF1FA"
+        ]
+      },
+      "signal-dark": {
+        "role": "primary",
+        "displayName": "Signal Dark",
+        "canonical": "#1F3567",
+        "tonalRamp": [
+          "#0E1830",
+          "#152447",
+          "#1F3567",
+          "#294683",
+          "#3457A0",
+          "#5875B5",
+          "#8099CB",
+          "#B3C1E0"
+        ]
+      },
+      "signal-light": {
+        "role": "primary",
+        "displayName": "Signal Light",
+        "canonical": "#EDF1FA",
+        "tonalRamp": [
+          "#8099CB",
+          "#A5B6D9",
+          "#C3CFE7",
+          "#D8E0F0",
+          "#E3E9F5",
+          "#EDF1FA",
+          "#F4F6FC",
+          "#FAFBFE"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#FFFFFF"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home H1 only, Space Grotesk 600, 2rem to 3.5rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Inner page and section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Block, card, and CTA titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "IBM Plex Sans paragraphs in Smoke."
+      },
+      "label": {
+        "displayName": "Cloth label",
+        "purpose": "Mono uppercase captions inside blocks and nav."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "All blocks are flat; depth is fabric change and seams."
+      }
+    ],
+    "motion": [
+      {
+        "name": "stitch-draw",
+        "value": "1.2s ease-out both (clip-path reveal)",
+        "purpose": "Stitch draws once on load; disabled under reduced motion."
+      },
+      {
+        "name": "bracket-fade",
+        "value": "opacity 120ms linear",
+        "purpose": "Corner brackets appear on hover and focus."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Quilt Block",
+      "kind": "card",
+      "refersTo": "quilt-block",
+      "description": "Flat linked tile with mono label top and title bottom.",
+      "html": "<a class=\"ds-block\" href=\"#\"><span class=\"ds-block-label\">engineering</span><span class=\"ds-block-title\">Python backend</span></a>",
+      "css": ".ds-block{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:144px;padding:20px;background:#EDF1FA;border:1px solid rgb(27 36 48/0.1);color:#1B2430;text-decoration:none;box-shadow:none}.ds-block-label{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#5B6472}.ds-block-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;line-height:1.375;color:#1B2430}.ds-block:hover,.ds-block:focus-visible{outline:2px solid #3457A0;outline-offset:2px}"
+    },
+    {
+      "name": "Ink Quilt Block",
+      "kind": "card",
+      "refersTo": "quilt-block-ink",
+      "description": "The single dark fabric: Ink fill, white text.",
+      "html": "<a class=\"ds-block-ink\" href=\"#\"><span class=\"ds-ink-label\">engineering</span><span class=\"ds-ink-title\">Data engineering</span></a>",
+      "css": ".ds-block-ink{display:flex;flex-direction:column;justify-content:space-between;gap:32px;min-height:144px;padding:20px;background:#1B2430;border:1px solid #1B2430;text-decoration:none}.ds-ink-label{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:rgb(245 246 243/.8)}.ds-ink-title{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:600;color:#fff}.ds-block-ink:focus-visible{outline:2px solid #3457A0;outline-offset:2px}"
+    },
+    {
+      "name": "Contact Block",
+      "kind": "card",
+      "refersTo": "quilt-block-contact",
+      "description": "Full-width Signal tile that ends the stitch.",
+      "html": "<a class=\"ds-contact\" href=\"#\"><span class=\"ds-contact-label\">contact / start here</span><span class=\"ds-contact-title\">Book a free 15-minute intro call</span></a>",
+      "css": ".ds-contact{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;padding:24px;background:#3457A0;border:1px solid #3457A0;color:#fff;text-decoration:none}.ds-contact:hover{background:#1F3567}.ds-contact-label{font-family:'IBM Plex Mono',monospace;font-size:12px;text-transform:uppercase;letter-spacing:.1em}.ds-contact-title{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:600;line-height:1.375}.ds-contact:focus-visible{outline:2px solid #3457A0;outline-offset:2px}"
+    },
+    {
+      "name": "Stitch",
+      "kind": "custom",
+      "refersTo": "quilt-block-contact",
+      "description": "Dashed Signal line drawn once.",
+      "html": "<svg class=\"ds-stitch\" viewBox=\"0 0 100 4\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M0 2 H100\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-dasharray=\"6 4\" vector-effect=\"non-scaling-stroke\"/></svg>",
+      "css": ".ds-stitch{display:block;width:100%;height:4px;color:#3457A0;animation:ds-reveal 1.2s ease-out both}@keyframes ds-reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Signal fill call to action.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Book a free 15-minute intro call</a>",
+      "css": ".ds-btn-primary{display:inline-block;padding:10px 20px;background:#3457A0;color:#fff;font-family:'IBM Plex Sans',sans-serif;font-size:14px;font-weight:600;border-radius:6px;text-decoration:none;transition:background-color .15s}.ds-btn-primary:hover{background:#1F3567}.ds-btn-primary:focus-visible{outline:2px solid #3457A0;outline-offset:2px}"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Mono uppercase link with corner brackets on hover and focus.",
+      "html": "<a class=\"ds-nav\" href=\"#\">Services</a>",
+      "css": ".ds-nav{position:relative;display:inline-block;padding:4px 12px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:#5B6472;text-decoration:none}.ds-nav:hover,.ds-nav:focus-visible{color:#1B2430;outline:2px solid #3457A0;outline-offset:2px}.ds-nav::before,.ds-nav::after{content:'';position:absolute;width:10px;height:10px;opacity:0;border:0 solid #3457A0;transition:opacity 120ms linear}.ds-nav::before{top:0;left:0;border-top-width:2px;border-left-width:2px}.ds-nav::after{right:0;bottom:0;border-right-width:2px;border-bottom-width:2px}.ds-nav:hover::before,.ds-nav:hover::after{opacity:1}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engagement Quilt",
+    "overview": "The site is a quilt: flat blocks of fabric pieced on a strict grid, divided by hairline seams, and joined by one dashed Signal stitch that runs from the services into the Contact block. Two audiences are two fabric families of equal weight in one piece. Everything is flat; depth comes from fabric change, not shadow.",
+    "keyCharacteristics": [
+      "Flat solid fills from four brand tokens; no shadows, gradients, or data-pipeline motifs.",
+      "One 12px grid gap and 1px low-opacity Ink seams between blocks.",
+      "Mono cloth-label captions inside blocks; Space Grotesk titles.",
+      "Signal marks action and the stitch only; corner brackets mark hover and focus.",
+      "Measured motion: the stitch draws once (1.2s), brackets fade in (120ms)."
+    ],
+    "rules": [
+      {
+        "name": "The One Thread Rule",
+        "body": "Signal is the only accent. It appears as the primary button, the Contact block, the stitch, links, and focus marks. Do not add a second accent hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fabric Family Rule",
+        "body": "Engineering blocks are Signal Light; small-business blocks are Paper with a 20% Ink border; one block per quilt may be Ink. Family is carried by fill, never by icon or illustration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Label Is Cloth Rule",
+        "body": "Mono uppercase text lives inside a block or in navigation, as the sewn-in label of that piece. Titles are Space Grotesk; body is Plex Sans.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Lift Rule",
+        "body": "Hover and focus change colour or reveal brackets. Nothing rises, blurs, or casts a shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use flat fills from Ink, Paper, Smoke, Signal and Signal Light only.",
+      "Do keep seams as 1px Ink hairlines (10% default, 20% for small-business) and gaps at 12px.",
+      "Do keep a visible focus ring (2px Signal, 2px offset) and corner brackets on every linked block.",
+      "Do end any stitch at a Contact block, and respect `prefers-reduced-motion`.",
+      "Do keep Plex Sans body text in Smoke on Paper or white, Ink for headings."
+    ],
+    "donts": [
+      "Don't add shadows, blur, gradients, or lift on hover.",
+      "Don't use bronze, silver, or gold in the quilt or shared chrome.",
+      "Don't add pipeline, node-graph, or data-flow motifs, or icons, to quilt blocks.",
+      "Don't introduce a second accent colour or a second stitch per quilt.",
+      "Don't use Space Grotesk for body copy or Plex Mono for headings."
+    ]
+  }
+}
