@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ServiceIcon from '../components/ServiceIcon.astro';
 import { getServices } from '../lib/sanity';
-import { fallbackServices, tierTextClass, tierBgClass } from '../lib/services';
+import Quilt from '../components/Quilt.astro';
+import { quiltBlocks } from '../lib/quilt';
+import { fallbackServices } from '../lib/services';
 
 let cmsServices: Awaited<ReturnType<typeof getServices>> = [];
 try {
@@ -22,6 +24,21 @@ const displayServices = rawServices.map((s: any) => ({
   color: s.color ?? 'signal',
   detail: s.detail ?? { intro: s.summary, bullets: [], idealFor: '' },
 }));
+
+// Quilt blocks act as an index: engineering blocks jump to the matching
+// service detail below when one exists.
+const anchorByTitle: Record<string, string> = {
+  'Data engineering': '#data-engineering',
+  'Python backend': '#python-backend',
+  'AWS cloud': '#infra-devops',
+  'Fractional data engineer': '#fractional-data-engineer',
+};
+const withAnchors = (family: 'engineering' | 'small-business') =>
+  quiltBlocks
+    .filter((block) => block.family === family)
+    .map((block) => ({ ...block, href: anchorByTitle[block.title] ?? '/contact' }));
+const engineeringBlocks = withAnchors('engineering');
+const smallBusinessBlocks = withAnchors('small-business');
 ---
 
 <BaseLayout title="Services" description="Services offered by DeCorte Industries.">
@@ -33,46 +50,61 @@ const displayServices = rawServices.map((s: any) => ({
     experience building production cloud-native platforms.
   </p>
 
-  <div class="mt-10 space-y-6">
-    {displayServices.map((service) => (
-      <div id={service.id} class="scroll-mt-24 rounded-md border border-ink/10 bg-white">
-        <div class="flex items-center gap-3 border-b border-ink/10 px-6 py-3 sm:px-8">
-          <span class={`h-2 w-2 rounded-full ${tierBgClass[service.color as keyof typeof tierBgClass] ?? 'bg-signal'}`} aria-hidden="true"></span>
-          <span class="font-mono text-xs uppercase tracking-widest text-smoke">service · {service.id || 'general'}</span>
-        </div>
+  <!-- INVENTED COPY: review (family labels "for engineering teams" / "for small businesses" reused from About) -->
+  <section class="mt-10" aria-labelledby="family-engineering">
+    <p id="family-engineering" class="font-mono text-xs uppercase tracking-widest text-smoke">for engineering teams</p>
+    <div class="mt-3">
+      <Quilt blocks={engineeringBlocks} showStitch={false} showContact={false} label="Engineering services" />
+    </div>
 
-        <div class="p-6 sm:p-8">
-          <div class="flex items-start gap-4">
-            <div class={`hidden h-11 w-11 shrink-0 items-center justify-center rounded border border-ink/15 sm:flex ${tierTextClass[service.color as keyof typeof tierTextClass] ?? 'text-signal'}`}>
-              <ServiceIcon name={service.icon} />
-            </div>
-            <div>
-              <h2 class="font-display text-xl font-semibold text-ink">{service.title}</h2>
-              <p class="mt-2 max-w-2xl text-smoke">{service.detail.intro}</p>
-            </div>
+    <div class="mt-6 space-y-3">
+      {displayServices.map((service) => (
+        <div id={service.id} class="quilt-block scroll-mt-24 bg-white">
+          <div class="flex items-center gap-3 border-b border-ink/10 px-6 py-3 sm:px-8">
+            <span class="h-2 w-2 bg-signal" aria-hidden="true"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-smoke">service · {service.id || 'general'}</span>
           </div>
 
-          {service.detail.bullets.length > 0 && (
-            <ul class="mt-5 divide-y divide-ink/5 sm:ml-16">
-              {service.detail.bullets.map((bullet: string) => (
-                <li class="flex items-start gap-3 py-2.5 text-sm text-smoke">
-                  <span class={`mt-2 h-1.5 w-1.5 shrink-0 rounded-full ${tierBgClass[service.color as keyof typeof tierBgClass] ?? 'bg-signal'}`} aria-hidden="true"></span>
-                  {bullet}
-                </li>
-              ))}
-            </ul>
-          )}
+          <div class="p-6 sm:p-8">
+            <div class="flex items-start gap-4">
+              <div class="hidden h-11 w-11 shrink-0 items-center justify-center border border-ink/15 text-signal sm:flex">
+                <ServiceIcon name={service.icon} />
+              </div>
+              <div>
+                <h2 class="font-display text-xl font-semibold text-ink">{service.title}</h2>
+                <p class="mt-2 max-w-2xl text-smoke">{service.detail.intro}</p>
+              </div>
+            </div>
 
-          {service.detail.idealFor && (
-            <p class="mt-5 text-sm text-smoke sm:ml-16">
-              <span class="font-mono text-xs font-medium uppercase tracking-wide text-ink">Good fit for </span>
-              {service.detail.idealFor}
-            </p>
-          )}
+            {service.detail.bullets.length > 0 && (
+              <ul class="mt-5 divide-y divide-ink/10 sm:ml-16">
+                {service.detail.bullets.map((bullet: string) => (
+                  <li class="flex items-start gap-3 py-2.5 text-sm text-smoke">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-signal" aria-hidden="true"></span>
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {service.detail.idealFor && (
+              <p class="mt-5 text-sm text-smoke sm:ml-16">
+                <span class="font-mono text-xs font-medium uppercase tracking-wide text-ink">Good fit for </span>
+                {service.detail.idealFor}
+              </p>
+            )}
+          </div>
         </div>
-      </div>
-    ))}
-  </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-12" aria-labelledby="family-small-business">
+    <p id="family-small-business" class="font-mono text-xs uppercase tracking-widest text-smoke">for small businesses</p>
+    <div class="mt-3">
+      <Quilt blocks={smallBusinessBlocks} showStitch={false} showContact={false} label="Small business services" />
+    </div>
+  </section>
 
   <p class="mt-10 text-smoke">
     Not sure which of these fits your situation? <a href="/contact" class="font-medium text-signal underline hover:text-signal-dark">Get in touch</a> and we'll help you figure it out.

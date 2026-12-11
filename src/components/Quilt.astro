@@ -6,16 +6,19 @@ import { quiltBlocks, type QuiltBlockData } from '../lib/quilt';
 interface Props {
   blocks?: QuiltBlockData[];
   showStitch?: boolean;
+  /** Render the Contact block under the grid. Turn off for family-filtered sub-quilts. */
+  showContact?: boolean;
+  label?: string;
 }
 
-const { blocks = quiltBlocks, showStitch = true } = Astro.props;
+const { blocks = quiltBlocks, showStitch = true, showContact = true, label = 'Services' } = Astro.props;
 const engineering = blocks.filter((block) => block.family === 'engineering');
 const smallBusiness = blocks.filter((block) => block.family === 'small-business');
 // Order is fixed: engineering, then small business, so mobile reads the same way.
 const ordered = [...engineering, ...smallBusiness];
 ---
 
-<div class:list={['quilt relative', showStitch && 'pl-6 md:pl-0']} role="group" aria-label="Services">
+<div class:list={['quilt relative', showStitch && 'pl-6 md:pl-0']} role="group" aria-label={label}>
   {
     showStitch && (
       <div class="absolute bottom-0 left-0 top-0 md:hidden">
@@ -45,6 +48,8 @@ const ordered = [...engineering, ...smallBusiness];
       )
     }
     <!-- INVENTED COPY: review (block label "contact / start here") -->
+    {
+      showContact && (
     <a
       href="/contact"
       class="quilt-block bracket-focus quilt-block-contact flex flex-col justify-between gap-8 p-6 md:col-span-4 md:flex-row md:items-end"
@@ -52,6 +57,8 @@ const ordered = [...engineering, ...smallBusiness];
       <span class="font-mono text-xs uppercase tracking-widest">contact / start here</span>
       <span class="font-display text-2xl font-semibold leading-snug">Book a free 15-minute intro call</span>
     </a>
+      )
+    }
   </div>
 </div>
 
