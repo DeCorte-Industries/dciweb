@@ -1,0 +1,79 @@
+---
+import QuiltBlock from './QuiltBlock.astro';
+import Stitch from './Stitch.astro';
+import { quiltBlocks, type QuiltBlockData } from '../lib/quilt';
+
+interface Props {
+  blocks?: QuiltBlockData[];
+  showStitch?: boolean;
+  /** Render the Contact block under the grid. Turn off for family-filtered sub-quilts. */
+  showContact?: boolean;
+  label?: string;
+}
+
+const { blocks = quiltBlocks, showStitch = true, showContact = true, label = 'Services' } = Astro.props;
+const engineering = blocks.filter((block) => block.family === 'engineering');
+const smallBusiness = blocks.filter((block) => block.family === 'small-business');
+// Order is fixed: engineering, then small business, so mobile reads the same way.
+const ordered = [...engineering, ...smallBusiness];
+// INVENTED COPY: review (block label "contact / start here")
+---
+
+<div class:list={['quilt relative', showStitch && 'pl-6 md:pl-0']} role="group" aria-label={label}>
+  {
+    showStitch && (
+      <div class="absolute bottom-0 left-0 top-0 md:hidden">
+        <Stitch orientation="vertical" />
+      </div>
+    )
+  }
+  <div class="relative grid grid-cols-1 gap-3 md:grid-cols-5 [&>.quilt-block:not(.quilt-block-contact)]:min-h-36">
+    {ordered.map((block) => <QuiltBlock block={block} />)}
+    {
+      showStitch && (
+        <>
+          {/* Desktop thread: runs along the seam between the two families, then drops down the gap beside the last column into Contact. */}
+          <div
+            class="pointer-events-none absolute -top-2 left-0 right-0 hidden md:block md:[grid-column:1/-1] md:[grid-row:2/3]"
+            aria-hidden="true"
+          >
+            <Stitch />
+          </div>
+          <div
+            class="pointer-events-none absolute -bottom-3 -left-2 -top-2 hidden md:block md:[grid-column:5/6] md:[grid-row:2/3]"
+            aria-hidden="true"
+          >
+            <Stitch orientation="vertical" />
+          </div>
+        </>
+      )
+    }
+    {
+      showContact && (
+    <a
+      href="/contact"
+      class="quilt-block bracket-focus quilt-block-contact flex flex-col justify-between gap-8 p-6 md:col-span-5 md:flex-row md:items-end"
+    >
+      <span class="font-mono text-xs uppercase tracking-widest">contact / start here</span>
+      <span class="font-display text-2xl font-semibold leading-snug">Book a free 15-minute intro call</span>
+    </a>
+      )
+    }
+  </div>
+</div>
+
+<style>
+  .quilt-block-contact {
+    background-color: theme('colors.signal.DEFAULT');
+    border-color: theme('colors.signal.DEFAULT');
+    color: #ffffff;
+  }
+  .quilt-block-contact:hover {
+    background-color: theme('colors.signal.dark');
+  }
+  .quilt-block-contact::before,
+  .quilt-block-contact::after {
+    border-color: #ffffff;
+    opacity: 1; /* rest-state corner marks; flat, no motion */
+  }
+</style>
