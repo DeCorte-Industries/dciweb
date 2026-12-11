@@ -17,7 +17,7 @@
 - Signal is the only accent: links, buttons, focus, and the stitch.
 - No gradients, glows or shadows. Flat fills and ruled seams.
 - No prices. No invented clients, logos, testimonials or metrics. Never name the travel-industry client; never mention lost baggage. Bookkeeping disclaimer stays beside bookkeeping mentions. The repo is public.
-- No new dependencies. No Sanity schema changes. Routes and batch 1 copy unchanged.
+- No new runtime dependencies (Vitest as a devDependency only, Task 1). No Sanity schema changes. Routes and batch 1 copy unchanged.
 - Any new microcopy is marked `INVENTED COPY: review` in source.
 - `prefers-reduced-motion`: stitch drawn static, no hover animation required.
 - Mobile (below 768 px): single column, engineering blocks then small-business blocks, stitch as a vertical line at the left.
@@ -31,24 +31,25 @@
 - Narrow viewport (320 px): no horizontal scroll, block text not clipped.
 - Long service/case-study titles wrap inside a block without overflowing the seam.
 
-There is no unit-test runner in this repo and none is added. Each task's "test" is `npm run build` plus the named browser checks (preview server via `.claude/launch.json` or `npm run dev`).
+Task 1 adds Vitest (devDependency, approved by Jason 2026-12-11) with `"test": "vitest run"` for the data module. Every other task's check is `npm run build` plus the named browser checks (`npm run dev`). `npm test` must pass after every task.
 
 ---
 
 ### Task 1: Quilt data and stitch/block primitives
 
 **Files:**
-- Create: `src/lib/quilt.ts`, `src/components/Stitch.astro`, `src/components/QuiltBlock.astro`
-- Modify: `src/styles/global.css`
+- Create: `src/lib/quilt.ts`, `src/lib/quilt.test.ts`, `src/components/Stitch.astro`, `src/components/QuiltBlock.astro`
+- Modify: `src/styles/global.css`, `package.json` (add `vitest` devDependency and `test` script), `package-lock.json`
 
 **Interfaces:**
 - Produces: `export type QuiltFamily = 'engineering' | 'small-business'`; `export interface QuiltBlockData { title: string; label: string; href: string; family: QuiltFamily }`; `export const quiltBlocks: QuiltBlockData[]`; `QuiltBlock.astro` props `{ block: QuiltBlockData; size?: 'sm' | 'lg' }`; `Stitch.astro` props `{ orientation?: 'horizontal' | 'vertical' }`.
 
+- [ ] **Step 0:** `npm install -D vitest`; add script `"test": "vitest run"`. Write `src/lib/quilt.test.ts` first, asserting: `quiltBlocks.length === 8`; four blocks per family; every block has non-empty `title`, `label`, and an `href` starting with `/`; no title or label matches `/\$|price|baggage/i`. Run `npm test` and confirm it fails (module missing), then continue.
 - [ ] **Step 1:** In `src/lib/quilt.ts` define the types above and `quiltBlocks` with exactly eight entries, taken from the live home page door items, four per family (engineering: Data engineering, Python backend, AWS cloud, Fractional data engineer; small-business: Books and payroll cleanup, AI automation and SOPs, Websites, SEO). `label` is a Mono caption such as `engineering / 01`. `href` points to `/services` (batch 2 slugs are applied after PR #4 merges; see Task 6).
 - [ ] **Step 2:** Add to `global.css`: `.quilt-block` (flat fill, 1px Ink/10 seam border, no shadow), family variants via `data-family`, `.quilt-block::before/::after` corner brackets hidden by default and shown on `:hover` and `:focus-visible` (120 ms opacity transition, no transition under `prefers-reduced-motion`), and `.stitch-path` with `stroke-dasharray`/`stroke-dashoffset` animation of 1.2 s, disabled under `prefers-reduced-motion`.
 - [ ] **Step 3:** Implement `QuiltBlock.astro` as one `<a>` with `.quilt-block`, `data-family`, a Mono label and a Space Grotesk title; `size="lg"` spans two grid columns.
 - [ ] **Step 4:** Implement `Stitch.astro` as an inline SVG path using `currentColor` Signal, `aria-hidden="true"`, horizontal or vertical.
-- [ ] **Step 5:** Run `npm run build`. Expected: 0 errors.
+- [ ] **Step 5:** Run `npm test` (passes) and `npm run build` (0 errors).
 - [ ] **Step 6:** Commit `feat: add quilt data and block/stitch primitives`.
 
 ### Task 2: Quilt grid and home hero
