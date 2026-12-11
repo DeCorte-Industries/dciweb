@@ -41,7 +41,6 @@ html {
 /* Quilt: flat pieced blocks, ruled seams, one Signal stitch. No shadows. */
 .quilt-block {
   position: relative;
-  display: block;
   background-color: theme('colors.paper');
   border: 1px solid rgb(27 36 48 / 0.1); /* Ink at 10% */
   box-shadow: none;
