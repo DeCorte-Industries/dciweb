@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Stitch from '../components/Stitch.astro';
 import { getSiteSettings } from '../lib/sanity';
 
 let settings = null;
@@ -12,7 +13,6 @@ try {
 const email = settings?.contactEmail ?? 'info@decorteindustries.com';
 const phone = settings?.phone ?? '';
 
-type BookingTier = 'bronze' | 'silver' | 'gold';
 type BookingGroup = 'intro' | 'quick' | 'deep';
 
 interface BookingOption {
@@ -22,15 +22,9 @@ interface BookingOption {
   title: string;
   medium: string;
   description: string;
-  tier: BookingTier;
   group: BookingGroup;
 }
 
-// Reuse the medallion tiers from the hero diagram (raw → clean → modeled)
-// as an escalation in depth/commitment: the free calls (any length or
-// medium) all read as the same "raw" tier and the paid consultation is the
-// top tier — not a new palette invented for these cards.
-//
 // The free 15-minute intro (video) is the default "Book a call" option and
 // gets the featured slot; everything else sits below it. The paid
 // consultation stays bookable but its price is deliberately not shown.
@@ -42,7 +36,6 @@ const bookingOptions: BookingOption[] = [
     title: 'Free 15-Minute Intro Call',
     medium: 'Video · Google Meet',
     description: "A quick face-to-face call to see if there's a fit before either of us commits more time.",
-    tier: 'bronze',
     group: 'intro',
   },
   {
@@ -52,7 +45,6 @@ const bookingOptions: BookingOption[] = [
     title: '15-Minute Phone Call',
     medium: 'Phone',
     description: 'The same quick intro, over a plain phone call instead of video.',
-    tier: 'bronze',
     group: 'quick',
   },
   {
@@ -62,7 +54,6 @@ const bookingOptions: BookingOption[] = [
     title: '30-Minute Video Call',
     medium: 'Video · Google Meet',
     description: 'More time to walk through a specific problem — a pipeline, a stack decision, a stuck project.',
-    tier: 'bronze',
     group: 'quick',
   },
   {
@@ -72,7 +63,6 @@ const bookingOptions: BookingOption[] = [
     title: '30-Minute Phone Call',
     medium: 'Phone',
     description: 'The same 30-minute conversation, by phone instead of video.',
-    tier: 'bronze',
     group: 'quick',
   },
   {
@@ -82,7 +72,6 @@ const bookingOptions: BookingOption[] = [
     title: 'Initial Consultation',
     medium: 'Video · Google Meet',
     description: 'A focused working session that ends with a scoped recommendation you can act on.',
-    tier: 'gold',
     group: 'deep',
   },
 ];
@@ -90,32 +79,6 @@ const bookingOptions: BookingOption[] = [
 const introOption = bookingOptions.find((option) => option.group === 'intro')!;
 const otherOptions = bookingOptions.filter((option) => option.group !== 'intro');
 
-// Full literal class strings per tier (not built via template interpolation)
-// so Tailwind's static scanner picks them up, matching the pattern already
-// used for tierTextClass/tierBgClass in lib/services.ts.
-const tierStyles: Record<BookingTier, { topBorder: string; dot: string; text: string; hoverBorder: string; hoverBg: string }> = {
-  bronze: {
-    topBorder: 'border-t-bronze',
-    dot: 'bg-bronze',
-    text: 'text-bronze',
-    hoverBorder: 'hover:border-bronze',
-    hoverBg: 'hover:bg-bronze/5',
-  },
-  silver: {
-    topBorder: 'border-t-silver',
-    dot: 'bg-silver',
-    text: 'text-silver',
-    hoverBorder: 'hover:border-silver',
-    hoverBg: 'hover:bg-silver/5',
-  },
-  gold: {
-    topBorder: 'border-t-gold',
-    dot: 'bg-gold',
-    text: 'text-gold',
-    hoverBorder: 'hover:border-gold',
-    hoverBg: 'hover:bg-gold/5',
-  },
-};
 ---
 
 <BaseLayout title="Contact" description="Contact DeCorte Industries.">
@@ -125,55 +88,58 @@ const tierStyles: Record<BookingTier, { topBorder: string; dot: string; text: st
     We'll get back to you shortly to talk through what you need and whether a project engagement or a fractional retainer is the better fit.
   </p>
 
-  <div class="mt-6 max-w-md space-y-2 rounded-md border border-ink/10 bg-white p-6 text-ink">
-    <p>Email: <a class="font-medium text-signal underline hover:text-signal-dark" href={`mailto:${email}`}>{email}</a></p>
-    {phone && <p>Phone: {phone}</p>}
+  <!-- The stitch runs down the left edge and terminates at the intro booking option. -->
+  <div class="relative mt-6 pl-6 sm:pl-8">
+    <div class="absolute bottom-0 left-0 top-0 w-1" aria-hidden="true">
+      <Stitch orientation="vertical" />
+    </div>
+
+    <div class="quilt-block max-w-md space-y-2 bg-white p-6 text-ink">
+      <p>Email: <a class="font-medium text-signal underline hover:text-signal-dark" href={`mailto:${email}`}>{email}</a></p>
+      {phone && <p>Phone: {phone}</p>}
+    </div>
+
+    <div class="mt-12">
+      <p class="eyebrow">book a call</p>
+      <h2 class="mt-3 font-display text-2xl font-semibold text-ink">Start with a free 15-minute intro</h2>
+
+      <button
+        type="button"
+        data-cal-link={introOption.calLink}
+        data-cal-namespace={introOption.namespace}
+        data-cal-config={JSON.stringify({ layout: 'month_view' })}
+        class="quilt-block bracket-focus mt-6 flex w-full max-w-xl flex-col items-start bg-white p-6 text-left"
+      >
+        <span class="font-mono text-xs font-medium uppercase tracking-widest text-smoke">{introOption.label}</span>
+        <span class="mt-3 font-display text-xl font-semibold text-ink">{introOption.title}</span>
+        <span class="mt-1 font-mono text-xs text-smoke">{introOption.medium}</span>
+        <span class="mt-1.5 text-sm text-smoke">{introOption.description}</span>
+        <span class="mt-5 inline-flex items-center gap-1.5 bg-signal px-4 py-2 text-sm font-semibold text-white">
+          Book a call
+          <span aria-hidden="true">→</span>
+        </span>
+      </button>
+    </div>
   </div>
 
-  <div class="mt-12">
-    <p class="eyebrow">book a call</p>
-    <h2 class="mt-3 font-display text-2xl font-semibold text-ink">Start with a free 15-minute intro</h2>
-
-    <button
-      type="button"
-      data-cal-link={introOption.calLink}
-      data-cal-namespace={introOption.namespace}
-      data-cal-config={JSON.stringify({ layout: 'month_view' })}
-      class={`group mt-6 flex w-full max-w-xl flex-col items-start rounded-md border border-ink/10 border-t-4 bg-white p-6 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${tierStyles[introOption.tier].topBorder} ${tierStyles[introOption.tier].hoverBorder} ${tierStyles[introOption.tier].hoverBg}`}
-    >
-      <span class="flex items-center gap-2">
-        <span class={`h-1.5 w-1.5 rounded-full ${tierStyles[introOption.tier].dot} transition-transform duration-200 group-hover:scale-150`} aria-hidden="true"></span>
-        <span class={`font-mono text-xs font-medium uppercase tracking-widest ${tierStyles[introOption.tier].text}`}>{introOption.label}</span>
-      </span>
-      <span class="mt-3 font-display text-xl font-semibold text-ink">{introOption.title}</span>
-      <span class="mt-1 font-mono text-xs text-smoke">{introOption.medium}</span>
-      <span class="mt-1.5 text-sm text-smoke">{introOption.description}</span>
-      <span class="mt-5 inline-flex items-center gap-1.5 rounded-md bg-signal px-4 py-2 text-sm font-semibold text-white transition group-hover:bg-signal-dark">
-        Book a call
-        <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
-      </span>
-    </button>
-
-    <p class="mt-10 font-mono text-xs font-medium uppercase tracking-widest text-smoke">Other options</p>
-    <div class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="mt-10">
+    <p class="font-mono text-xs font-medium uppercase tracking-widest text-smoke">Other options</p>
+    <div class="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {otherOptions.map((option) => (
         <button
           type="button"
           data-cal-link={option.calLink}
           data-cal-namespace={option.namespace}
           data-cal-config={JSON.stringify({ layout: 'month_view' })}
-          class={`group flex flex-col items-start rounded-md border border-ink/10 border-t-4 bg-white p-5 text-left transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${tierStyles[option.tier].topBorder} ${tierStyles[option.tier].hoverBorder} ${tierStyles[option.tier].hoverBg}`}
+          class="quilt-block bracket-focus flex flex-col items-start bg-white p-5 text-left"
         >
-          <span class="flex items-center gap-2">
-            <span class={`h-1.5 w-1.5 rounded-full ${tierStyles[option.tier].dot} transition-transform duration-200 group-hover:scale-150`} aria-hidden="true"></span>
-            <span class={`font-mono text-xs font-medium uppercase tracking-widest ${tierStyles[option.tier].text}`}>{option.label}</span>
-          </span>
+          <span class="font-mono text-xs font-medium uppercase tracking-widest text-smoke">{option.label}</span>
           <span class="mt-3 font-display text-lg font-semibold text-ink">{option.title}</span>
           <span class="mt-1 font-mono text-xs text-smoke">{option.medium}</span>
           <span class="mt-1.5 text-sm text-smoke">{option.description}</span>
-          <span class={`mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium ${tierStyles[option.tier].text}`}>
+          <span class="mt-4 inline-flex items-center gap-1.5 font-mono text-xs font-medium text-signal">
             Book session
-            <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            <span aria-hidden="true">→</span>
           </span>
         </button>
       ))}

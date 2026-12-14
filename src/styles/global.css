@@ -26,14 +26,104 @@ html {
   border-radius: 2px;
 }
 
-/* Eyebrow: a mono, SQL-comment-styled label used above headings. */
+/* Eyebrow: a mono label used above headings. */
 .eyebrow {
   font-family: theme('fontFamily.mono');
   font-size: 0.8125rem;
   letter-spacing: 0.02em;
   color: theme('colors.smoke');
 }
-.eyebrow::before {
-  content: '-- ';
-  color: theme('colors.silver');
+
+/* Quilt: flat pieced blocks, ruled seams, one Signal stitch. No shadows. */
+.quilt-block {
+  position: relative;
+  background-color: theme('colors.paper');
+  border: 1px solid rgb(27 36 48 / 0.1); /* Ink at 10% */
+  box-shadow: none;
+}
+.quilt-block[data-family='engineering'] {
+  background-color: theme('colors.signal.light');
+}
+.quilt-block[data-tone='ink'] {
+  background-color: theme('colors.ink');
+  border-color: theme('colors.ink');
+}
+.quilt-block[data-tone='ink']::before,
+.quilt-block[data-tone='ink']::after {
+  border-color: #ffffff;
+}
+.quilt-block[data-family='small-business'] {
+  background-color: theme('colors.paper');
+  border-color: rgb(27 36 48 / 0.2); /* Ink at 20% */
+}
+
+/* Corner brackets: hidden until hover or keyboard focus. Shared by quilt
+   blocks and nav links; --bracket-inset moves them in or out. */
+.bracket-focus {
+  position: relative;
+}
+.bracket-focus::before,
+.bracket-focus::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  pointer-events: none;
+  border: 0 solid theme('colors.signal.DEFAULT');
+  transition: opacity 120ms linear;
+}
+.bracket-focus::before {
+  top: var(--bracket-inset, 6px);
+  left: var(--bracket-inset, 6px);
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+.bracket-focus::after {
+  right: var(--bracket-inset, 6px);
+  bottom: var(--bracket-inset, 6px);
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+.bracket-focus:hover::before,
+.bracket-focus:hover::after,
+.bracket-focus:focus-visible::before,
+.bracket-focus:focus-visible::after {
+  opacity: 1;
+}
+
+/* Stitch: dashed Signal line that draws itself once. The dashes stay put;
+   a clip-path reveal uncovers them progressively along the line. */
+.stitch-draw {
+  animation: stitch-reveal-h 1.2s ease-out both;
+}
+.stitch-draw[data-orientation='vertical'] {
+  animation-name: stitch-reveal-v;
+}
+@keyframes stitch-reveal-h {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes stitch-reveal-v {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bracket-focus::before,
+  .bracket-focus::after {
+    transition: none;
+  }
+  .stitch-draw {
+    animation: none;
+    clip-path: none;
+  }
 }

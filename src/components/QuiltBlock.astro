@@ -1,0 +1,22 @@
+---
+import type { QuiltBlockData } from '../lib/quilt';
+
+interface Props {
+  block: QuiltBlockData;
+  size?: 'sm' | 'lg';
+}
+
+const { block } = Astro.props;
+const size = Astro.props.size ?? block.size ?? 'sm';
+const ink = block.tone === 'ink';
+---
+
+<a
+  href={block.href}
+  data-family={block.family}
+  data-tone={block.tone}
+  class:list={['quilt-block bracket-focus flex flex-col justify-between gap-8 p-5', size === 'lg' && 'md:col-span-2']}
+>
+  <span class:list={['font-mono text-xs uppercase tracking-widest', ink ? 'text-paper/80' : 'text-smoke']}>{block.label}</span>
+  <span class:list={['font-display text-lg font-semibold leading-snug', ink ? 'text-white' : 'text-ink']}>{block.title}</span>
+</a>

@@ -1,9 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Stitch from '../components/Stitch.astro';
 ---
 
 <BaseLayout title="Page Not Found">
-  <div class="py-24 text-center">
+  <div class="quilt-block relative mx-auto my-12 max-w-2xl overflow-hidden bg-white p-8 pl-14 sm:my-20 sm:p-12 sm:pl-20">
+    <!-- Dropped stitch: the thread comes in from the top seam and stops mid-block. -->
+    <div class="pointer-events-none absolute bottom-[38%] left-6 top-0 sm:left-9" aria-hidden="true">
+      <Stitch orientation="vertical" />
+    </div>
     <p class="eyebrow">error</p>
     <h1 class="mt-3 font-display text-4xl font-semibold text-ink">404</h1>
     <p class="mt-4 text-smoke">The page you're looking for doesn't exist.</p>
